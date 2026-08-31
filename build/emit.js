@@ -1,8 +1,8 @@
-// Turns build/tmp/raw/*.html snapshots into the static site in daluna-site/
+// Turns build/tmp/raw/*.html snapshots into the static site at the repo root
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const RAW = path.join(__dirname, 'tmp', 'raw');
-const SITE = path.join(ROOT, 'daluna-site');
+const SITE = ROOT;
 
 const index = JSON.parse(fs.readFileSync(path.join(RAW, '_index.json'), 'utf8'));
 
@@ -10,10 +10,10 @@ const index = JSON.parse(fs.readFileSync(path.join(RAW, '_index.json'), 'utf8'))
 const app = fs.readFileSync(path.join(__dirname, 'tmp', 'app.html'), 'utf8');
 const fontCss = app
   .slice(app.indexOf('<style>') + 7, app.indexOf('</style>'))
-  .split('../../daluna-site/assets/fonts/').join('assets/fonts/');
+  .split('../../assets/fonts/').join('assets/fonts/');
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const fixPaths = h => h.split('../../daluna-site/assets/').join('assets/');
+const fixPaths = h => h.split('../../assets/').join('assets/');
 
 // Responsive downscale of the fixed 1440px artboard, CSS only.
 let zoomSteps = '';

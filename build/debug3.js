@@ -1,6 +1,6 @@
 const path = require('path');
 const { launch, connect, evaluate, sleep } = require('./cdp.js');
-const SITE = path.resolve(__dirname, '..', 'daluna-site');
+const SITE = path.resolve(__dirname, '..');
 const click = (text, nth) => {
   const n = s => s.replace(/\s+/g, ' ').trim();
   const st = document.querySelector('div[style*="1440px"]');

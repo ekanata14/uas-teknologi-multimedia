@@ -1,7 +1,7 @@
 // Clicks every bottom-nav item on a phone viewport and checks where it lands.
 const path = require('path'), fs = require('fs');
 const { launch, connect, evaluate, sleep } = require('./cdp.js');
-const SITE = path.resolve(__dirname, '..', 'daluna-site');
+const SITE = path.resolve(__dirname, '..');
 const clickNth = n => {
   const nav = document.querySelector('.dc-bottomnav');
   const a = nav.querySelectorAll('a')[n];

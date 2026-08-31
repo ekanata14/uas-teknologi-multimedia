@@ -2,7 +2,7 @@
 // the pickup from the same coordinates the map shows.
 const path = require('path');
 const { launch, connect, evaluate, sleep } = require('./cdp.js');
-const SITE = path.resolve(__dirname, '..', 'daluna-site');
+const SITE = path.resolve(__dirname, '..');
 const url = f => 'file://' + path.join(SITE, f);
 const SCREENS = [
   ['SC-19.html', { vectors: 1, markers: 2 }],   // radius circle + pins

@@ -1,7 +1,7 @@
 // Every booking CTA must put a real line item in the cart and open the cart.
 const path = require('path');
 const { launch, connect, evaluate, sleep } = require('./cdp.js');
-const SITE = path.resolve(__dirname, '..', 'daluna-site');
+const SITE = path.resolve(__dirname, '..');
 const url = f => 'file://' + path.join(SITE, f);
 const CTAS = [
   ['SC-05.html', 'Pesan Sekarang'],

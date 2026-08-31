@@ -2,7 +2,7 @@
 // persistence, checkout total, and the reset action.
 const path = require('path');
 const { launch, connect, evaluate, sleep } = require('./cdp.js');
-const SITE = path.resolve(__dirname, '..', 'daluna-site');
+const SITE = path.resolve(__dirname, '..');
 const url = f => 'file://' + path.join(SITE, f);
 
 const rupiah = n => 'Rp ' + n.toLocaleString('id-ID');

@@ -10,7 +10,7 @@ const RAW = path.join(__dirname, 'tmp', 'raw');
   await cdp.send('Page.enable'); await cdp.send('Runtime.enable');
   const out = {};
   for (const e of index) {
-    await cdp.send('Page.navigate', { url: 'file://' + path.join(__dirname, '..', 'daluna-site', e.file) });
+    await cdp.send('Page.navigate', { url: 'file://' + path.join(__dirname, '..', e.file) });
     await sleep(500);
     out[e.file] = await evaluate(cdp, () => {
       const seen = [];

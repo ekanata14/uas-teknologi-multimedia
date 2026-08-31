@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const TMP = path.join(__dirname, 'tmp');
-const SITE = path.join(ROOT, 'daluna-site');
+const SITE = ROOT;
 const APP = path.join(SITE, 'app');
 const { LINKS, SHELL_BY_ROLE, pairs } = require('./links.js');
 
@@ -29,7 +29,7 @@ fs.writeFileSync(path.join(APP, 'resources.js'),
 // ---- shared markup (the <x-dc> template + its DCLogic script), written by JS
 const app = fs.readFileSync(path.join(TMP, 'app.html'), 'utf8');
 let body = app.slice(app.indexOf('<body>') + 6, app.lastIndexOf('</body>'))
-  .split('../../daluna-site/assets/').join('assets/');
+  .split('../../assets/').join('assets/');
 // The cart hook is appended to the prototype's own logic script, so it can
 // extend the existing Component class (state.cartItems, addToCart, rupiah)
 // without touching the design.
@@ -1094,7 +1094,7 @@ ${bottomNav(e.role, e.code)}
 // ---- index.html (contents page)
 const fontCss = (() => {
   const i = app.indexOf('<style>') + 7;
-  return app.slice(i, app.indexOf('</style>')).split('../../daluna-site/assets/').join('assets/');
+  return app.slice(i, app.indexOf('</style>')).split('../../assets/').join('assets/');
 })();
 const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const roles = [...new Map(index.map(e => [e.role, ROLE_LABEL[e.role]])).entries()];

@@ -2,7 +2,7 @@
 // computed padding, margin, gap and overflow in the original vs our page.
 const path = require('path');
 const { launch, connect, evaluate, sleep } = require('./cdp.js');
-const SITE = path.resolve(__dirname, '..', 'daluna-site');
+const SITE = path.resolve(__dirname, '..');
 const APP = 'file://' + path.join(__dirname, 'tmp', 'app.html');
 const pClickRole = label => {
   const bar = document.querySelector('div[data-dc-tpl="5"]');

@@ -1,7 +1,7 @@
 // Audits padding, centring and responsiveness on every page at several widths.
 const path = require('path'), fs = require('fs');
 const { launch, connect, evaluate, sleep } = require('./cdp.js');
-const SITE = path.resolve(__dirname, '..', 'daluna-site');
+const SITE = path.resolve(__dirname, '..');
 const WIDTHS = [2560, 1920, 1440, 1280, 1024, 768, 430, 390];
 // two window heights: shorter and taller than the 900px design canvas
 const HEIGHTS = { 2560: 700, 1920: 1200, 1440: 700, 1280: 1200, 1024: 700, 768: 1200, 430: 900, 390: 700 };

@@ -1,6 +1,6 @@
 // Vendors Leaflet into the site so the maps work without a CDN.
 const fs = require('fs'), path = require('path');
-const OUT = path.resolve(__dirname, '..', 'daluna-site', 'app', 'leaflet');
+const OUT = path.resolve(__dirname, '..', 'app', 'leaflet');
 const BASE = 'https://unpkg.com/leaflet@1.9.4/dist/';
 const FILES = ['leaflet.js', 'leaflet.css',
   'images/marker-icon.png', 'images/marker-icon-2x.png', 'images/marker-shadow.png'];

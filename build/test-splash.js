@@ -2,7 +2,7 @@
 // while the on-screen buttons still work immediately.
 const path = require('path');
 const { launch, connect, evaluate, sleep } = require('./cdp.js');
-const SITE = path.resolve(__dirname, '..', 'daluna-site');
+const SITE = path.resolve(__dirname, '..');
 const INDEX = 'file://' + path.join(SITE, 'index.html');
 const here = () => location.pathname.split('/').pop();
 (async () => {

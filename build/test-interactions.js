@@ -2,7 +2,7 @@
 // screen actually reacted (DOM changed) and whether anything threw.
 const path = require('path'), fs = require('fs');
 const { launch, connect, evaluate, sleep } = require('./cdp.js');
-const SITE = path.resolve(__dirname, '..', 'daluna-site');
+const SITE = path.resolve(__dirname, '..');
 
 const listControls = () => {
   const st = document.querySelector('div[style*="1440px"]');

@@ -1,6 +1,6 @@
 const path = require('path'), fs = require('fs');
 const { launch, connect, evaluate, sleep } = require('./cdp.js');
-const SITE = path.resolve(__dirname, '..', 'daluna-site');
+const SITE = path.resolve(__dirname, '..');
 (async () => {
   const pages = fs.readdirSync(SITE).filter(f => /^(DS|SC-).*\.html$/.test(f)).sort();
   const { proc, wsUrl } = await launch();

@@ -2,7 +2,7 @@
 // not dead links, and the booking flow gets from a package to a confirmation.
 const path = require('path');
 const { launch, connect, evaluate, sleep } = require('./cdp.js');
-const SITE = path.resolve(__dirname, '..', 'daluna-site');
+const SITE = path.resolve(__dirname, '..');
 const url = f => 'file://' + path.join(SITE, f);
 
 const clickText = t => {

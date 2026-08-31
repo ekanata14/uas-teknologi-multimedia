@@ -2,7 +2,7 @@
 // and profile must actually go somewhere.
 const path = require('path'), fs = require('fs');
 const { launch, connect, evaluate, sleep } = require('./cdp.js');
-const SITE = path.resolve(__dirname, '..', 'daluna-site');
+const SITE = path.resolve(__dirname, '..');
 const url = f => 'file://' + path.join(SITE, f);
 const TRAVELLER = ['SC-02', 'SC-04', 'SC-05', 'SC-06', 'SC-07', 'SC-08', 'SC-09', 'SC-10', 'SC-11',
   'SC-12', 'SC-18', 'SC-19', 'SC-20', 'SC-21', 'SC-22', 'SC-23', 'SC-24', 'SC-25', 'SC-26', 'SC-27'];

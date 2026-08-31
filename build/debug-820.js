@@ -1,6 +1,6 @@
 const path = require('path');
 const { launch, connect, evaluate, sleep } = require('./cdp.js');
-const SITE = path.resolve(__dirname, '..', 'daluna-site');
+const SITE = path.resolve(__dirname, '..');
 (async () => {
   const { proc, wsUrl } = await launch();
   const cdp = connect(wsUrl); await cdp.ready;

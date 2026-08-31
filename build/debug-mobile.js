@@ -1,6 +1,6 @@
 const path = require('path');
 const { launch, connect, evaluate, sleep } = require('./cdp.js');
-const SITE = path.resolve(__dirname, '..', 'daluna-site');
+const SITE = path.resolve(__dirname, '..');
 const probe = () => {
   const art = document.querySelector('.dc-artboard');
   const out = [];

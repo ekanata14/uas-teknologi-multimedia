@@ -1,9 +1,9 @@
 // Wraps the prototype's own buttons in real <a href> links, in the browser
-// (needs a DOM), then writes the page back to daluna-site/.
+// (needs a DOM), then writes the page back to the repo root.
 const fs = require('fs'), path = require('path');
 const { launch, connect, evaluate, sleep } = require('./cdp.js');
 const { LINKS, SHELL_BY_ROLE, pairs } = require('./links.js');
-const SITE = path.resolve(__dirname, '..', 'daluna-site');
+const SITE = path.resolve(__dirname, '..');
 const RAW = path.join(__dirname, 'tmp', 'raw');
 
 function pApply(rules) {

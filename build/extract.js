@@ -1,7 +1,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const SRC = path.join(ROOT, 'HIGH FIDELITY_DALUNA Prototipe v1 (Standalone) (1) (1).html');
-const SITE = path.join(ROOT, 'daluna-site');
+const SITE = ROOT;
 const TMP = path.join(__dirname, 'tmp');
 
 const lines = fs.readFileSync(SRC, 'utf8').split('\n');
@@ -25,7 +25,7 @@ function bytes(entry) {
 }
 
 // uuid -> relative path (as referenced from build/tmp/app.html, which sits next
-// to the scripts but must reach daluna-site/assets for fonts and images)
+// to the scripts but must reach assets/ for fonts and images)
 const rel = {};
 const imgIdByUuid = {};
 for (const r of extRes) imgIdByUuid[r.uuid] = r.id; // e.g. img_terrace
@@ -35,13 +35,13 @@ for (const [uuid, entry] of Object.entries(manifest)) {
   const buf = bytes(entry);
   if (entry.mime === 'font/woff2') {
     fs.writeFileSync(path.join(SITE, 'assets/fonts', uuid + '.woff2'), buf);
-    rel[uuid] = '../../daluna-site/assets/fonts/' + uuid + '.woff2';
+    rel[uuid] = '../../assets/fonts/' + uuid + '.woff2';
   } else if (entry.mime === 'image/jpeg') {
     const id = imgIdByUuid[uuid] || ('img_' + uuid.slice(0, 8));
     const name = id.replace(/^img_/, '') + '.jpg';
     fs.writeFileSync(path.join(SITE, 'assets/img', name), buf);
-    rel[uuid] = '../../daluna-site/assets/img/' + name;
-    resources[id] = '../../daluna-site/assets/img/' + name;
+    rel[uuid] = '../../assets/img/' + name;
+    resources[id] = '../../assets/img/' + name;
   } else {
     fs.writeFileSync(path.join(TMP, uuid + '.js'), buf);
     rel[uuid] = uuid + '.js';

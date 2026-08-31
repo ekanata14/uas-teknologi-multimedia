@@ -1,7 +1,7 @@
 // Asserts that real in-screen behaviour works on the live pages.
 const path = require('path');
 const { launch, connect, evaluate, sleep } = require('./cdp.js');
-const SITE = path.resolve(__dirname, '..', 'daluna-site');
+const SITE = path.resolve(__dirname, '..');
 
 const norm = 'function (s) { return s.replace(/\\s+/g, " ").trim(); }';
 const act = (text, nth) => {
