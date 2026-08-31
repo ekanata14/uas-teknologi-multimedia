@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DALUNA — Every trip, under your moon.</title>
+<link rel="stylesheet" href="app/leaflet/leaflet.css">
+<link rel="stylesheet" href="app/shell.css">
+<style>:root{--page-bg:rgb(247, 244, 239)}</style>
+<script>window.__DALUNA_START = {"role":"wisatawan","roleLabel":"Wisatawan","code":"SC-01","name":"Splash"};</script>
+<script src="app/react.js"></script>
+<script src="app/react-dom.js"></script>
+<script src="app/resources.js"></script>
+<script src="app/links.js"></script>
+</head>
+<body>
+<script src="app/markup.js"></script>
+<script src="app/dc-runtime.js"></script>
+<script src="app/leaflet/leaflet.js"></script>
+<script src="app/maps.js"></script>
+<script src="app/navbar.js"></script>
+<script src="app/boot.js"></script>
+<script>
+// Splash: move on to Beranda by itself, unless the visitor taps through first.
+(function () {
+  var t = setTimeout(function () { location.replace('SC-02.html'); }, 2500);
+  // Only a real tap cancels the hand-over: boot.js dispatches synthetic clicks
+  // to select the screen, and those must not stop the splash.
+  addEventListener('click', function (e) { if (e.isTrusted) clearTimeout(t); }, true);
+})();
+</script>
+</body></html>

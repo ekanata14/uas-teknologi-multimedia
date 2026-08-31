@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DALUNA — Profil</title>
+<link rel="stylesheet" href="app/fonts.css">
+<link rel="stylesheet" href="app/shell.css">
+<link rel="stylesheet" href="app/account.css">
+<style>:root{--page-bg:rgb(247, 244, 239)}</style>
+</head>
+<body>
+<main data-account="profil.html">
+  <h1>Profil</h1>
+
+  <section class="dc-card dc-identity">
+    <div class="dc-avatar-lg">RF</div>
+    <div class="dc-identity-text">
+      <h2>Rina Fitria</h2>
+      <p>rina@daluna.id · +62 812-3456-7890</p>
+      <p class="dc-verified">✓ Identitas terverifikasi · Anggota sejak Maret 2025</p>
+    </div>
+    <a class="dc-btn dc-btn-ghost" href="#" data-toast="Mode ubah profil belum aktif di prototipe">Ubah Profil</a>
+  </section>
+
+  <div class="dc-two">
+    <section class="dc-card">
+      <h3>Data Diri</h3>
+      <label>Nama lengkap<input value="Rina Fitria"></label>
+      <label>Email<input value="rina@daluna.id"></label>
+      <label>Nomor ponsel<input value="+62 812-3456-7890"></label>
+      <label>Kewarganegaraan<input value="Indonesia"></label>
+      <button class="dc-btn dc-btn-primary" data-toast="Perubahan disimpan">Simpan Perubahan</button>
+    </section>
+
+    <div class="dc-stack">
+      <section class="dc-card">
+        <h3>Preferensi</h3>
+        <label class="dc-row">Bahasa<select><option>Indonesia</option><option>English</option></select></label>
+        <label class="dc-row">Mata uang<select><option>IDR (Rp)</option><option>USD ($)</option></select></label>
+        <label class="dc-check"><input type="checkbox" checked> Notifikasi status perjalanan</label>
+        <label class="dc-check"><input type="checkbox" checked> Promo &amp; rekomendasi paket</label>
+      </section>
+
+      <section class="dc-card">
+        <h3>Metode Pembayaran</h3>
+        <div class="dc-pay"><span>💳</span><div><strong>BCA Virtual Account</strong><em>Utama</em></div></div>
+        <div class="dc-pay"><span>📱</span><div><strong>GoPay · 0812••••7890</strong><em>Cadangan</em></div></div>
+        <a class="dc-btn dc-btn-ghost" href="#" data-toast="Tambah metode pembayaran belum aktif di prototipe">+ Tambah Metode</a>
+      </section>
+
+      <section class="dc-card">
+        <h3>Keamanan</h3>
+        <a class="dc-link" href="#" data-toast="Ganti kata sandi belum aktif di prototipe">Ganti kata sandi</a>
+        <a class="dc-link" href="#" data-toast="Verifikasi dua langkah belum aktif di prototipe">Verifikasi dua langkah</a>
+        <a class="dc-link dc-danger" href="SC-03.html">Keluar dari akun</a>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="app/navbar.js"></script>
+<script src="app/account.js"></script>
+<nav class="dc-bottomnav">
+  <a class="" href="SC-02.html"><i>🏠</i>Beranda</a>
+  <a class="" href="SC-04.html"><i>🔍</i>Jelajah</a>
+  <a class="" href="SC-24.html"><i>🛒</i>Keranjang</a>
+  <a class="" href="SC-09.html"><i>🗺</i>Trip</a>
+  <a class="on" href="profil.html"><i>👤</i>Profil</a>
+</nav>
+</body></html>

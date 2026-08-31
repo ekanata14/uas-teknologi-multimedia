@@ -1,0 +1,80 @@
+/* The hand-written account pages (Profil, Favorit). Tokens follow the design:
+   ink #2B2B2B, deep #1F4E5F, amber #F2A65A, line #E3DED6, page #F7F4EF. */
+html:not(.dc-ready) main[data-account]{visibility:hidden}
+body{font-family:'Inter',system-ui,sans-serif;color:#2B2B2B}
+
+main[data-account]{flex:1 1 auto;min-width:0;padding:36px 56px 72px;background:#F7F4EF}
+main[data-account] h1{font-family:'Poppins',sans-serif;font-size:34px;color:#1F4E5F;margin:0 0 6px}
+main[data-account] .dc-sub{margin:0 0 24px;color:#7A7268;font-size:15px}
+main[data-account] h1+.dc-card,main[data-account] h1+.dc-two{margin-top:24px}
+
+.dc-card{background:#FFFFFF;border:1px solid #E3DED6;border-radius:16px;padding:24px;margin-bottom:20px}
+.dc-card h3{font-family:'Poppins',sans-serif;font-size:18px;color:#1F4E5F;margin:0 0 16px}
+
+.dc-identity{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.dc-avatar-lg{width:72px;height:72px;border-radius:50%;background:#D7EEED;color:#1F4E5F;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:24px;flex:0 0 auto}
+.dc-identity-text{flex:1 1 240px;min-width:0}
+.dc-identity-text h2{font-family:'Poppins',sans-serif;font-size:24px;color:#1F4E5F;margin:0 0 4px}
+.dc-identity-text p{margin:2px 0;color:#7A7268;font-size:14px}
+.dc-verified{color:#2E7D5B!important;font-weight:600}
+
+.dc-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.dc-stack{min-width:0}
+
+label{display:block;font-size:13px;font-weight:600;color:#7A7268;margin-bottom:14px}
+label input[type=text],label input:not([type]),label select{display:block;width:100%;margin-top:6px;
+  padding:11px 14px;border:1px solid #E3DED6;border-radius:10px;background:#FFFFFF;
+  font:400 15px/1.3 'Inter',sans-serif;color:#2B2B2B;box-sizing:border-box}
+label.dc-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+label.dc-row select{width:auto;min-width:160px;margin-top:0}
+label.dc-check{display:flex;align-items:center;gap:10px;font-weight:400;font-size:14px;color:#2B2B2B}
+
+.dc-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 20px;
+  border-radius:999px;border:0;font:600 14px/1 'Inter',sans-serif;cursor:pointer;text-decoration:none}
+.dc-btn-primary{background:#F2A65A;color:#2B2B2B}
+.dc-btn-ghost{background:#FFFFFF;color:#1F4E5F;border:1px solid #E3DED6}
+
+.dc-pay{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #E3DED6}
+.dc-pay span{font-size:20px}
+.dc-pay strong{display:block;font-size:14px;font-weight:600}
+.dc-pay em{font-style:normal;font-size:12px;color:#7A7268}
+.dc-card .dc-pay+.dc-btn{margin-top:16px}
+
+.dc-link{display:block;padding:10px 0;border-bottom:1px solid #E3DED6;color:#1F4E5F;
+  text-decoration:none;font-size:14px;font-weight:500}
+.dc-link:last-child{border-bottom:0}
+.dc-danger{color:#B3261E}
+
+/* --- Favorit --- */
+.dc-favs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.dc-fav{background:#FFFFFF;border:1px solid #E3DED6;border-radius:16px;overflow:hidden;
+  display:flex;flex-direction:column}
+.dc-fav img{width:100%;height:170px;object-fit:cover;display:block}
+.dc-fav-body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1 1 auto}
+.dc-tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:#1F4E5F;background:#E8F1F2;border-radius:999px;padding:4px 10px}
+.dc-fav-title{font-family:'Poppins',sans-serif;font-size:17px;color:#1F4E5F;text-decoration:none;font-weight:600}
+.dc-meta{margin:0;font-size:13px;color:#7A7268}
+.dc-price{margin:4px 0 0;font-size:18px;font-weight:700;color:#1F4E5F}
+.dc-price em{font-style:normal;font-size:13px;font-weight:400;color:#7A7268}
+.dc-fav-act{display:flex;gap:8px;margin-top:auto;padding-top:12px}
+.dc-fav-act .dc-btn{flex:1 1 0;padding:10px 12px;font-size:13px}
+.dc-empty{color:#7A7268}
+.dc-empty a{color:#1F4E5F;font-weight:600}
+
+/* --- toast --- */
+.dc-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:2147483001;
+  background:#1F4E5F;color:#FFFFFF;padding:12px 20px;border-radius:999px;font-size:14px;
+  box-shadow:0 8px 24px rgba(31,78,95,.28)}
+
+@media (max-width:1024px){
+  main[data-account]{padding:28px 24px 64px}
+  .dc-two{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:767px){
+  .dc-accountshell{display:block!important}
+  .dc-accountnav{display:none!important}
+  main[data-account]{padding:22px 16px 80px}
+  main[data-account] h1{font-size:26px}
+}

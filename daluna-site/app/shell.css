@@ -1,0 +1,93 @@
+html,body{margin:0;padding:0;width:100%;background:var(--page-bg,#F7F4EF)}
+html:not(.dc-ready) #dc-root{visibility:hidden}
+
+/* --- prototype chrome only: the role-tab bar and the screen list --- */
+.dc-hide{display:none!important}
+
+/* --- the screen fills the window; only the content column is capped --- */
+.dc-area{padding:0!important;overflow:visible!important;display:block!important;
+  background:transparent!important;min-height:100vh}
+#dc-root,#dc-root>*{background:transparent!important}
+.dc-holder{width:100%!important;max-width:none!important;margin:0!important;flex:1 1 auto!important;
+  background:transparent!important;min-height:100vh}
+.dc-artboard{width:100%!important;max-width:none!important;zoom:1!important;margin:0!important;min-height:100vh;
+  border:0!important;border-radius:0!important;box-shadow:none!important;animation:none!important}
+.dc-artboard img{max-width:100%}
+
+/* ================= tablet ================= */
+@media (max-width:1024px){
+  .dc-artboard .dc-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .dc-artboard [style*="display: flex"]{flex-wrap:wrap}
+  .dc-artboard .dc-scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .dc-artboard .dc-table{min-width:720px}
+  /* nothing may be wider than its parent once the design stops being 1440px */
+  .dc-artboard *{max-width:100%!important;box-sizing:border-box;overflow-wrap:break-word}
+  .dc-artboard [style*="min-height: 900px"]{width:100%!important;min-height:0!important}
+  /* app sidebars (driver / admin / superadmin shells) get narrower */
+  .dc-artboard [style*="width: 250px"],.dc-artboard [style*="width: 260px"],
+  .dc-artboard [style*="width: 240px"]{width:196px!important;flex:0 0 196px!important}
+}
+
+/* ================= mobile ================= */
+@media (max-width:767px){
+  .dc-artboard .dc-cards{grid-template-columns:minmax(0,1fr)!important}
+  /* stack every row: hero split, detail + booking panel, checkout, card rows */
+  .dc-artboard [style*="display: flex"]:not([style*="column"]){flex-wrap:wrap!important}
+  .dc-artboard .dc-grow{flex-grow:1!important}
+  .dc-artboard .dc-row>.dc-cell{flex-basis:150px!important;min-width:150px}
+  /* type scale: the 1440px design's display sizes are too big on a phone */
+  .dc-artboard [style*="font-size: 44px"]{font-size:30px!important}
+  .dc-artboard [style*="font-size: 40px"]{font-size:28px!important}
+  .dc-artboard [style*="font-size: 36px"]{font-size:26px!important}
+  .dc-artboard [style*="font-size: 34px"]{font-size:25px!important}
+  .dc-artboard [style*="font-size: 32px"]{font-size:24px!important}
+  .dc-artboard [style*="font-size: 30px"]{font-size:23px!important}
+  .dc-artboard [style*="font-size: 28px"]{font-size:22px!important}
+  .dc-artboard [style*="font-size: 26px"]{font-size:21px!important}
+  .dc-artboard [style*="font-size: 24px"]{font-size:20px!important}
+  .dc-artboard [style*="font-size: 21px"]{font-size:18px!important}
+  .dc-artboard [style*="flex: 0 0 auto"]{max-width:100%}
+  /* app sidebars move into the bottom nav */
+  .dc-artboard [style*="width: 250px"],.dc-artboard [style*="width: 260px"],
+  .dc-artboard [style*="width: 240px"]{display:none!important}
+  /* desktop menu row of the marketing navbar: the bottom nav replaces it */
+  .dc-artboard .dc-topmenu{display:none!important}
+  /* pixel-width columns become full-width rows */
+  .dc-artboard .dc-col{flex-basis:auto!important;width:100%!important}
+  /* decorative cut-outs (e-voucher notches) must not push the page sideways */
+  .dc-artboard{overflow-x:clip}
+  body{padding-bottom:66px}
+}
+@media (max-width:480px){
+  .dc-artboard{zoom:.92!important}
+}
+
+/* ================= mobile bottom navigation ================= */
+.dc-bottomnav{display:none}
+@media (max-width:767px){
+  .dc-bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:2147483000;
+    background:#FFFFFF;border-top:1px solid #E3DED6;box-shadow:0 -2px 12px rgba(31,78,95,.10);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+  .dc-bottomnav a{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:3px;
+    padding:4px 2px;text-decoration:none;color:#7A7268;font-size:10px;font-weight:600;line-height:1.2;
+    font-family:'Inter',system-ui,sans-serif;text-align:center}
+  .dc-bottomnav a i{font-style:normal;font-size:19px;line-height:1}
+  .dc-bottomnav a.on{color:#1F4E5F}
+  .dc-bottomnav a.on i{filter:none}
+}
+
+
+/* ================= the shared traveller navbar ================= */
+/* Built by navbar.js, both inside a prototype screen and on the standalone
+   account pages, so its responsive behaviour lives here rather than twice. */
+@media (max-width:1200px){
+  .dc-header{padding-left:24px!important;padding-right:24px!important}
+  .dc-nav{gap:14px!important}
+  .dc-nav .dc-topmenu{gap:14px!important}
+}
+@media (max-width:767px){
+  /* the bottom navigation takes over the category row */
+  .dc-header .dc-topmenu,.dc-nav .dc-topmenu{display:none!important}
+  .dc-header{padding-left:16px!important;padding-right:16px!important}
+  .dc-profile-menu{position:fixed!important;top:66px!important;right:12px!important;left:auto!important}
+}
